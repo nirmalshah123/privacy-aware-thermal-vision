@@ -21,6 +21,11 @@ Unlike conventional camera-based surveillance, this system leverages low-resolut
 - Energy efficiency and smart home automation
 - Non-invasive occupancy monitoring
 
+## Files
+- [Report](MITACS_Report_final.pdf) - Has the final report on what methods were used.
+- [Video](images/frames_6_6_edy_detect_compare.avi) - This shows the difference in object detection based on different techniques.
+
+
 
 
 

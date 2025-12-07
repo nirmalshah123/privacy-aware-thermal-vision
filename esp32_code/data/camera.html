@@ -1,0 +1,141 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <meta content="text/html; charset=ISO-8859-1" http-equiv="content-type">
+    <meta name="viewport" content="width = device-width, initial-scale = 1.0, maximum-scale = 1.0, user-scalable=0">
+    <link rel="shortcut icon" href="data:image/x-icon;base64,AAABAAEAEBAAAAEABAAoAQAAFgAAACgAAAAQAAAAIAAAAAEABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAADV//4Agf//AAjs+QBE/agA/+xvAOf0HgADv/0A/7A0AAd6/QD4hgkAB0T8AO5XDAARFfEA7A10AN4MBACdBA0AzKqIIoiqImbMqogiiKoiZqpmAKpmYsyIqmYAimYizIgiiBEiJhFiACKIESImEWYAhiJmzDIiMzOIImbMIiYzMzNVVVVVV3e7M1VVVVVVl5l3RJl3u5m7u3dEmXe7mbu7u+vu/+7/u7u76+7/7v+7u93d/93v7pvu3d3/3e7um+4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" />
+    <title>Thermal Camera</title>
+    <script src="camera.js"></script>
+    <style>
+        body {
+            margin: auto;
+            background-color: rgb(35, 37, 41);
+            height: 100vh;
+        }
+        table{
+            table-layout: fixed;
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        td{
+            transition: background-color 250ms linear;
+        }
+
+        table.camera {
+            margin: auto;
+            
+            height: 100vh;
+            width: 133vh;
+        }
+
+
+        div {
+            display: flex;
+            justify-content: center;
+            align-content: flex-start
+        }
+
+        #main {
+            height: 100%;
+        }
+
+        .remaining {
+            width: 100%;
+            background-color: white;
+        }
+        #temperature_scale {
+            height: 40px;
+            width: 100%;
+            margin: 3%;
+            margin-bottom: 0;
+            background-image: linear-gradient(90deg, #440154, #482475, #414487, #355f8d, #2a788e, #21908d, #22a884, #42be71, #7ad151, #bddf26, #bddf26);
+        }
+        .scale{
+            border-left: 1px solid black;
+            border-right: 1px solid black;
+            border-top: 1px solid black;
+        }
+        #temperature_values {
+            height: 40px;
+            width: 100%;
+            margin: 3%;
+            margin-top: 0;
+            flex-wrap: wrap;
+        }
+        .bar {
+            flex-wrap: wrap;
+        }
+        @media (min-aspect-ratio: 32/24) {
+            .bar{
+                position: fixed;
+                transform-origin: 0 0;
+                width: calc(100vh);
+                height: 100px;
+                transform: rotate(-90deg) translateX(-98.5vh) translateY(133vh);
+                left: 10px;
+                top: 10px;
+
+            }
+            @media (max-aspect-ratio: 32/20) {
+                .bar{
+                    transform: rotate(-90deg) translateX(-98.5vh) translateY(calc(100vw - 110px));
+                }
+            }
+        }
+        @media (max-aspect-ratio: 32/24) {
+            table.camera {
+                width: 100vw;
+                height: 75vw;
+            }
+
+            div {
+                flex-wrap: wrap;
+            }
+
+            .remaining {
+                height: calc(100vh - 75vw);
+                width: 100vw;
+            }
+            @media (min-aspect-ratio: 32/28) {
+                .bar{
+                    position: fixed;
+                    bottom: calc(-10px - 3vw);
+                }
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div id="main">
+        <div id="camera"></div>
+        <div class="remaining"><div class = bar>
+            <div id="temperature_scale">
+            </div>
+            <div id="temperature_values">
+            <div><table style="height: 10px;">
+                <tr>
+                    <td class="scale"></td>
+                    <td class="scale"></td>
+                    <td class="scale"></td>
+                    <td class="scale"></td>
+                </tr>
+            </table></div>
+            <div><table>
+                <tr>
+                    <td id="v1" align="left">0</td>
+                    <td id="v2">0</td>
+                    <td id="v3" colspan="2">0</td>
+                    <td id="v4">0</td>
+                    <td id="v5" align="right">0</td>
+                </tr>
+            </table></div>
+            </div>
+        </div></div>
+    </div>
+</body>
+
+</html>

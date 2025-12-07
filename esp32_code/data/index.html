@@ -1,0 +1,78 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta content="text/html; charset=ISO-8859-1" http-equiv="content-type">
+    <meta name="viewport" content="width = device-width, initial-scale = 1.0, maximum-scale = 1.0, user-scalable=0">
+    <title>WiFi Creds Form</title>
+    <style>
+        body {
+            background-color: #2c3033;
+            font-family: Arial, Helvetica, Sans-Serif;
+            Color: #ffffff;
+            text-align: center;
+            font-size: 130%;  
+        }
+        input[type=submit] {
+                        width:100%;
+                        background-color: #317bb3;
+                        color: #ffffff;
+                        font-size: 130%;
+                        padding: 14px 20px;
+                        border: none;
+                        border-radius: 6px;
+                        cursor: pointer;
+                    }
+.row {
+            display: flex;
+            /* aligns all child elements (flex items) in a row */
+            /*add space between each line */
+            margin: 10px;
+        }
+
+        .col {
+            text-align: left;
+            flex: 1;
+            /* distributes space on the line equally among items */
+        }
+    </style>
+</head>
+<header>
+    <div class="row">
+        <div class="col">
+            <input type="submit" value="Reset" onclick="window.location.href='reset'">
+        </div>
+        <div class="col"></div>
+        <div class="col">
+            <input type="submit" value="Scan" onclick="window.location.href='list'">
+        </div>
+        <div class="col"></div>
+        <div class="col">
+            <input type="submit" value="Reboot" onclick="window.location.href='reboot'">
+        </div>
+    </div>
+</header>
+<body>
+    <h3>Enter WiFi credentials</h3>
+    <form action="/post" method="post">
+        <p>
+        <section>
+            <div class="row">
+                <label class="col">SSID:&nbsp;</label>
+                <input class="col" maxlength="30" name="ssid"><br>
+            </div>
+            <div class="line-break"></div>
+            <div class="row">
+                <label class="col">Key:&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                <input class="col" maxlength="30" name="password"><br>
+            </div>
+            <div class="row">
+                <label class="col">Gateway IP adress:&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                <input class="col" name="ip" minlength="7" maxlength="15" size="15" pattern="^((\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.){3}(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])$">
+            </div>
+        </section>
+        <br>
+        <input type="submit" value="Save">
+        </p>
+    </form>
+</body>
+</html>
